@@ -1,0 +1,552 @@
+
+<!doctype html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amal — Туҳфа ба 35-солагии Истиқлолияти Ҷумҳурии Тоҷикистон</title>
+  <style>
+    /* --- Стилҳои асосӣ --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; width: 100%; font-family: 'Segoe UI', Arial, sans-serif; background: #f4f7fb; color: #222; }
+    #app { display: flex; height: 100vh; width: 100%; }
+
+    /* Боковая панель (Sidebar) */
+    .sidebar {
+      width: 280px;
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      overflow-y: auto;
+      z-index: 10;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.02);
+    }
+
+    .logo-box { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .logo { height: 50px; width: 50px; object-fit: contain; }
+    .logo-text { font-size: 24px; font-weight: bold; color: #2d6cdf; }
+
+    /* ҚУТТИИ ЛОГОТИПҲО */
+    .celebration-logos {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-around !important;
+      align-items: center !important;
+      background: #ffffff !important;
+      padding: 10px !important;
+      border-radius: 12px !important;
+      border: 1px solid #e2e8f0 !important;
+      margin-bottom: 25px !important;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02) !important;
+      gap: 5px !important;
+    }
+
+    .celebration-logos img {
+      width: 30% !important;
+      height: 50px !important;
+      object-fit: contain !important;
+      transition: 0.3s;
+    }
+    .celebration-logos img:hover { transform: scale(1.1); }
+
+    /* Меню */
+    .menu { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .menu-item {
+      background: none; border: none; padding: 12px 15px; border-radius: 10px;
+      cursor: pointer; font-size: 15px; font-weight: 500; color: #64748b;
+      text-align: left; transition: 0.3s;
+    }
+    .menu-item:hover { background: #f1f5f9; color: #0f172a;}
+    .menu-item.active { background: #2d6cdf; color: white; box-shadow: 0 4px 10px rgba(45,108,223,0.3); }
+
+    .lang-select { margin-top: 20px; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; cursor: pointer; font-weight: bold; color: #333; }
+
+    /* Основной контент */
+    .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: #f8fafc;}
+    .pages { flex: 1; overflow-y: auto; padding: 30px; }
+    .page { display: none; animation: fadeIn 0.4s ease; }
+    .page.active { display: block; }
+    
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Саҳифаи Асосӣ */
+    .badge-35 {
+      display: inline-block;
+      background: linear-gradient(45deg, #cc0000, #009933);
+      color: white;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-bottom: 15px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .time-display { font-size: 70px; font-weight: bold; color: #0f172a; text-align: center; letter-spacing: -2px; line-height: 1;}
+    .date-display { font-size: 18px; color: #64748b; text-align: center; margin-bottom: 20px; font-weight: 500;}
+    
+    /* ЭМОҶИИ КАЛОН */
+    @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+    .emoji-container { font-size: 110px; margin: 30px 0; animation: float 4s ease-in-out infinite; text-shadow: 0 20px 30px rgba(0,0,0,0.1); }
+    .emoji-text { font-size: 20px; font-weight: 600; color: #334155; }
+
+    /* ВАЗИФАҲО ВА ИНПУТҲО */
+    .input-group { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; background: #fff; padding: 15px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.02);}
+    input { flex: 1; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; outline: none; font-size: 15px;}
+    input:focus { border-color: #2d6cdf; box-shadow: 0 0 0 3px rgba(45,108,223,0.1);}
+    input[type="time"] { flex: 0 0 auto; width: auto; font-family: inherit; font-weight: 600; color: #475569;}
+    
+    .btn-action { background: #2d6cdf; color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s;}
+    .btn-action:hover { background: #1e4b9e; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(45,108,223,0.3);}
+    
+    .list-item { display: flex; align-items: center; padding: 15px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 10px; gap: 12px; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.01);}
+    .list-item:hover { border-color: #cbd5e1; box-shadow: 0 4px 6px rgba(0,0,0,0.03);}
+    
+    /* СТИЛҲОИ ВАЗИФАҲО (СТАТУСҲО) */
+    .task-actions { display: flex; gap: 8px; }
+    .action-icon { cursor: pointer; font-size: 20px; opacity: 0.2; transition: 0.2s; user-select: none; filter: grayscale(100%);}
+    .action-icon:hover { transform: scale(1.2); opacity: 0.8; filter: grayscale(0%);}
+    .action-icon.active-done { opacity: 1; filter: grayscale(0%) drop-shadow(0 2px 4px rgba(16,185,129,0.4)); }
+    .action-icon.active-fail { opacity: 1; filter: grayscale(0%) drop-shadow(0 2px 4px rgba(239,68,68,0.4)); }
+
+    .task-text { flex: 1; transition: 0.3s; font-size: 16px; font-weight: 500; color: #1e293b;}
+    
+    .completed-task { background: #f0fdf4; border-color: #a7f3d0; }
+    .completed-task .task-text { text-decoration: line-through; color: #10b981; }
+    
+    .failed-task { background: #fef2f2; border-color: #fecaca; }
+    .failed-task .task-text { text-decoration: line-through; color: #ef4444; }
+
+    .time-badge { font-size: 12px; color: #fff; background: #94a3b8; padding: 5px 12px; border-radius: 20px; white-space: nowrap; font-weight: bold; letter-spacing: 0.5px;}
+    .completed-task .time-badge { background: #10b981; }
+    .failed-task .time-badge { background: #ef4444; }
+
+    .delete-btn { cursor: pointer; margin-left: auto; font-size: 18px; opacity: 0.4; transition: 0.2s; }
+    .delete-btn:hover { opacity: 1; transform: scale(1.2); }
+
+    /* ДИАГРАММАИ ОЛӢ (ДАР ПОЁНИ ВАЗИФАҲО) */
+    .advanced-stats {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 25px; margin-top: 35px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+    }
+    .advanced-stats h3 { font-size: 18px; color: #0f172a; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;}
+    
+    .progress-track {
+      display: flex; height: 24px; background: #f1f5f9; border-radius: 12px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 25px;
+    }
+    .bar-segment { display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; font-weight: bold; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; white-space: nowrap;}
+    .bg-done { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+    .bg-pend { background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%); }
+    .bg-fail { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+
+    .stat-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .stat-box { background: #f8fafc; padding: 15px; border-radius: 12px; text-align: center; border: 1px solid #e2e8f0; box-shadow: 0 2px 4px rgba(0,0,0,0.02);}
+    .stat-box.done { border-bottom: 4px solid #10b981; }
+    .stat-box.fail { border-bottom: 4px solid #ef4444; }
+    .stat-box.pend { border-bottom: 4px solid #94a3b8; }
+    .stat-box.total { border-bottom: 4px solid #3b82f6; }
+    .stat-num { font-size: 24px; font-weight: 800; margin-top: 5px; color: #0f172a; }
+    .stat-label { font-size: 13px; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;}
+
+    @media (max-width: 768px) {
+      #app { flex-direction: column; }
+      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #eee; padding: 15px;}
+      .menu { flex-direction: row; overflow-x: auto; padding-bottom: 5px;}
+      .menu-item { white-space: nowrap; padding: 8px 12px;}
+      .input-group { flex-direction: column; }
+      input[type="time"] { width: 100%; }
+      .stat-cards { grid-template-columns: repeat(2, 1fr); }
+      .emoji-container { font-size: 80px; }
+      .lang-select { position: absolute; top: 15px; right: 20px; margin: 0; padding: 5px;}
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app">
+    <div class="sidebar">
+      <div class="logo-box">
+        <img src="logo.png" class="logo" alt="Amal Logo">
+        <div class="logo-text">Amal</div>
+      </div>
+
+      <div class="celebration-logos">
+        <img src="35logo.jpg" alt="35 соли Истиқлолият">
+        <img src="logo.png"   alt="барнома">
+        <img src="TUTlogo.jpg" alt="35 соли ДТТ">
+      </div>
+
+      <div class="menu">
+        <button class="menu-item active" onclick="showPage('home', this)" id="nav-home">Асосӣ</button>
+        <button class="menu-item" onclick="showPage('tasks', this)" id="nav-tasks">Вазифаҳо</button>
+        <button class="menu-item" onclick="showPage('goals', this)" id="nav-goals">Мақсадҳо</button>
+        <button class="menu-item" onclick="showPage('notes', this)" id="nav-notes">Ёддоштҳо</button>
+        <button class="menu-item" onclick="showPage('about', this)" id="nav-about">Дар бораи лоиҳа</button>
+      </div>
+
+      <select class="lang-select" id="lang-picker" onchange="changeLang(this.value)">
+        <option value="tj">Тоҷикӣ</option>
+        <option value="ru">Русский</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <div class="main-content">
+      <div class="pages">
+        
+        <div id="home" class="page active">
+          <div style="text-align: center; margin-top: 20px;">
+            <div class="badge-35" id="ui-badge">Бахшида ба 35-солагии Истиқлолияти Ҷумҳурии Тоҷикистон</div>
+            <div class="time-display" id="clock">00:00</div>
+            <div class="date-display" id="date">Загрузка...</div>
+            <h2 id="ui-welcome" style="color: #1e293b;">Хуш омадед ба барномаи Amal</h2>
+
+            <div class="emoji-container" id="home-emoji">📝</div>
+            <div class="emoji-text" id="home-emoji-text">Рӯзи худро ба нақша гиред!</div>
+          </div>
+        </div>
+
+        <div id="tasks" class="page">
+          <h2 id="ui-tasks-title" style="margin-bottom: 20px; color: #0f172a;">Вазифаҳои ман</h2>
+          <div class="input-group">
+            <input type="text" id="task-input" style="flex: 1; min-width: 200px;">
+            <input type="time" id="task-time-from" title="Вақти оғоз">
+            <input type="time" id="task-time-to" title="Вақти анҷом">
+            <button class="btn-action" onclick="addItem('tasks')" id="ui-add-task">Илова</button>
+          </div>
+          <div id="tasks-list"></div>
+
+          <div class="advanced-stats" id="stats-section" style="display: none;">
+            <h3 id="ui-stats-title">📊 Омори маҳсулнокӣ</h3>
+            
+            <div class="progress-track">
+              <div id="bar-done" class="bar-segment bg-done" style="width: 0%;"></div>
+              <div id="bar-pend" class="bar-segment bg-pend" style="width: 0%;"></div>
+              <div id="bar-fail" class="bar-segment bg-fail" style="width: 0%;"></div>
+            </div>
+
+            <div class="stat-cards">
+              <div class="stat-box total">
+                <div class="stat-label" id="ui-stat-lbl-total">Ҳамагӣ</div>
+                <div class="stat-num" id="stat-total">0</div>
+              </div>
+              <div class="stat-box done">
+                <div class="stat-label" id="ui-stat-lbl-done" style="color: #10b981;">Иҷро шуд</div>
+                <div class="stat-num" id="stat-done">0</div>
+              </div>
+              <div class="stat-box pend">
+                <div class="stat-label" id="ui-stat-lbl-pend" style="color: #64748b;">Интизор</div>
+                <div class="stat-num" id="stat-pend">0</div>
+              </div>
+              <div class="stat-box fail">
+                <div class="stat-label" id="ui-stat-lbl-fail" style="color: #ef4444;">Иҷро нашуд</div>
+                <div class="stat-num" id="stat-fail">0</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div id="goals" class="page">
+          <h2 id="ui-goals-title" style="margin-bottom: 20px; color: #0f172a;">Мақсадҳои ман</h2>
+          <div class="input-group">
+            <input type="text" id="goal-input">
+            <button class="btn-action" onclick="addItem('goals')" id="ui-add-goal">Сабт</button>
+          </div>
+          <div id="goals-list"></div>
+        </div>
+
+        <div id="notes" class="page">
+          <h2 id="ui-notes-title" style="margin-bottom: 20px; color: #0f172a;">Ёддоштҳо</h2>
+          <div class="input-group">
+            <input type="text" id="note-input">
+            <button class="btn-action" onclick="addItem('notes')" id="ui-add-note">Сабт</button>
+          </div>
+          <div id="notes-list"></div>
+        </div>
+
+        <div id="about" class="page">
+          <h2 id="ui-about-title" style="margin-bottom: 20px; color: #0f172a;">Дар бораи барнома</h2>
+          <div style="background: #fff; padding: 25px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+            <p id="ui-about-text" style="line-height: 1.8; color: #334155; font-size: 16px;">
+              Барномаи <strong>"Amal"</strong> ҳамчун як лоиҳаи инноватсионӣ аз ҷониби донишҷӯи курси 2-юми
+              <strong>Донишгоҳи технологии Тоҷикистон</strong> таҳия шудааст. 
+              Ин лоиҳа бо ифтихор ба <strong>35-солагии Истиқлолияти давлатии Ҷумҳурии Тоҷикистон</strong> 
+              ва <strong>35-солагии ДТТ</strong> бахшида мешавад.
+            </p>
+            <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+              <p id="ui-about-quote" style="font-size: 20px; font-weight: 600; font-style: italic; color: #2d6cdf;">«Оғози ҳар мувафақият <strong>"Амал"</strong> аст!»</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- ТАРҶУМАҲО ---
+    const translations = {
+      tj: {
+        "nav-home": "Асосӣ", "nav-tasks": "Вазифаҳо", "nav-goals": "Мақсадҳо", "nav-notes": "Ёддоштҳо", "nav-about": "Дар бораи лоиҳа",
+        "ui-welcome": "Хуш омадед ба барномаи Amal", 
+        "ui-badge": "Бахшида ба 35-солагии Истиқлолияти Ҷумҳурии Тоҷикистон", 
+        "ui-tasks-title": "Вазифаҳои ман", "ui-add-task": "Илова", "placeholder-task": "Вазифаро ворид кунед... ",
+        "ui-goals-title": "Мақсадҳои ман", "ui-add-goal": "Сабт", "placeholder-goal": "Мақсади худро нависед...",
+        "ui-notes-title": "Ёддоштҳо", "ui-add-note": "Сабт", "placeholder-note": "Ёддошти нав...",
+        "ui-about-title": "Дар бораи барнома",
+        "ui-about-text": 'Барномаи <strong>"Amal"</strong> ҳамчун як лоиҳаи инноватсионӣ аз ҷониби донишҷӯи курси 2-юми <strong>Донишгоҳи технологии Тоҷикистон</strong> таҳия шудааст. Ин лоиҳа бо ифтихор ба <strong>35-солагии Истиқлолияти давлатии Ҷумҳурии Тоҷикистон</strong> ва <strong>35-солагии ДТТ</strong> бахшида мешавад.',
+        "ui-about-quote": '«Оғози ҳар мувафақият <strong>"Амал"</strong> аст!»',
+        "ui-stats-title": "📊 Омори маҳсулнокӣ",
+        "ui-stat-lbl-done": "Иҷро шуд",
+        "ui-stat-lbl-fail": "Иҷро нашуд",
+        "ui-stat-lbl-pend": "Интизор",
+        "ui-stat-lbl-total": "Ҳамагӣ",
+        "emoji-plan": "Рӯзи худро ба нақша гиред!",
+        "emoji-perfect": "Олӣ! Ҳамаи вазифаҳо иҷро шуданд.",
+        "emoji-good": "Шумо дар роҳи дуруст ҳастед!",
+        "emoji-bad": "Рӯҳафтода нашавед, пагоҳ беҳтар мешавад.",
+        "emoji-progress": "Дар ҷараёни иҷро..."
+      },
+      ru: {
+        "nav-home": "Главная", "nav-tasks": "Задачи", "nav-goals": "Цели", "nav-notes": "Заметки", "nav-about": "О проекте",
+        "ui-welcome": "Добро пожаловать в Amal", 
+        "ui-badge": "Посвящается 35-летию Государственной Независимости Республики Таджикистан", 
+        "ui-tasks-title": "Мои задачи", "ui-add-task": "Добавить", "placeholder-task": "Введите задачу... ",
+        "ui-goals-title": "Мои цели", "ui-add-goal": "Записать", "placeholder-goal": "Напишите свою цель...",
+        "ui-notes-title": "Заметки", "ui-add-note": "Ок", "placeholder-note": "Новая заметка...",
+        "ui-about-title": "О программе",
+        "ui-about-text": 'Программа <strong>"Amal"</strong> разработана как инновационный проект студентом 2 курса <strong>Технологического университета Таджикистана</strong>. Данный проект с гордостью посвящается <strong>35-летию Государственной Независимости Республики Таджикистан</strong> и <strong>35-летию ТУТ</strong>.',
+        "ui-about-quote": '«Начало каждого успеха — это <strong>"Действие"</strong>!»',
+        "ui-stats-title": "📊 Статистика продуктивности",
+        "ui-stat-lbl-done": "Выполнено",
+        "ui-stat-lbl-fail": "Не выполнено",
+        "ui-stat-lbl-pend": "Ожидание",
+        "ui-stat-lbl-total": "Всего",
+        "emoji-plan": "Спланируйте свой день!",
+        "emoji-perfect": "Отлично! Все задачи выполнены.",
+        "emoji-good": "Вы на правильном пути!",
+        "emoji-bad": "Не сдавайтесь, завтра будет лучше.",
+        "emoji-progress": "В процессе выполнения..."
+      },
+      en: {
+        "nav-home": "Home", "nav-tasks": "Tasks", "nav-goals": "Goals", "nav-notes": "Notes", "nav-about": "About Project",
+        "ui-welcome": "Welcome to Amal", 
+        "ui-badge": "Dedicated to the 35th Anniversary of State Independence of Tajikistan", 
+        "ui-tasks-title": "My Tasks", "ui-add-task": "Add", "placeholder-task": "Enter task... ",
+        "ui-goals-title": "My Goals", "ui-add-goal": "Save", "placeholder-goal": "Write your goal...",
+        "ui-notes-title": "Notes", "ui-add-note": "Save", "placeholder-note": "New note...",
+        "ui-about-title": "About the Application",
+        "ui-about-text": 'The <strong>"Amal"</strong> application was developed as an innovative project by a 2nd-year student at the <strong>Technological University of Tajikistan</strong>. This project is proudly dedicated to the <strong>35th Anniversary of State Independence of Tajikistan</strong> and the <strong>35th Anniversary of TUT</strong>.',
+        "ui-about-quote": '«The beginning of every success is <strong>"Action"</strong>!»',
+        "ui-stats-title": "📊 Productivity Stats",
+        "ui-stat-lbl-done": "Done",
+        "ui-stat-lbl-fail": "Failed",
+        "ui-stat-lbl-pend": "Pending",
+        "ui-stat-lbl-total": "Total",
+        "emoji-plan": "Plan your day!",
+        "emoji-perfect": "Excellent! All tasks completed.",
+        "emoji-good": "You're on the right track!",
+        "emoji-bad": "Don't give up, tomorrow will be better.",
+        "emoji-progress": "Work in progress..."
+      }
+    };
+
+    function changeLang(lang) {
+      localStorage.setItem('lang', lang);
+      const t = translations[lang];
+      for (let id in t) {
+        const el = document.getElementById(id);
+        if (el && !id.startsWith("emoji-")) {
+          if(t[id].includes('<')) { el.innerHTML = t[id]; } 
+          else { el.innerText = t[id]; }
+        }
+      }
+      document.getElementById('task-input').placeholder = t['placeholder-task'] || "";
+      document.getElementById('goal-input').placeholder = t['placeholder-goal'] || "";
+      document.getElementById('note-input').placeholder = t['placeholder-note'] || "";
+      updateTime();
+      updateStats(); // Нав кардани матни эмоҷи ва диаграмма
+    }
+
+    function showPage(id, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function updateTime() {
+      const now = new Date();
+      document.getElementById('clock').innerText = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+      const lang = localStorage.getItem('lang') || 'tj';
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('date').innerText = now.toLocaleDateString(lang === 'tj' ? 'tg-TG' : lang, options);
+    }
+
+    setInterval(updateTime, 1000);
+    
+    let storage = JSON.parse(localStorage.getItem('amal_data')) || { tasks: [], goals: [], notes: [] };
+
+    function addItem(type) {
+      const input = document.getElementById(type.slice(0, -1) + '-input');
+      if (!input.value) return;
+
+      let itemData = { id: Date.now(), text: input.value, status: 'pending' };
+
+      if (type === 'tasks') {
+        itemData.timeFrom = document.getElementById('task-time-from').value;
+        itemData.timeTo = document.getElementById('task-time-to').value;
+      }
+
+      storage[type].push(itemData);
+      input.value = '';
+      
+      if (type === 'tasks') {
+        document.getElementById('task-time-from').value = '';
+        document.getElementById('task-time-to').value = '';
+      }
+      save();
+    }
+
+    function setStatus(id, newStatus) {
+      const task = storage.tasks.find(t => t.id === id);
+      if (task) {
+        if (task.status === newStatus || (task.completed === true && newStatus === 'completed')) {
+          task.status = 'pending';
+        } else {
+          task.status = newStatus;
+        }
+        task.completed = false; 
+        save();
+      }
+    }
+
+    function deleteItem(type, id) {
+      storage[type] = storage[type].filter(item => item.id !== id);
+      save();
+    }
+
+    // МАНТИҚИ ОМОР ВА ЭМОҶИ
+    function updateStats() {
+      const totalTasks = storage.tasks.length;
+      
+      // Агар вазифа набошад, диаграммаро пинҳон мекунем
+      const statsSection = document.getElementById('stats-section');
+      if (totalTasks === 0) {
+        statsSection.style.display = 'none';
+      } else {
+        statsSection.style.display = 'block';
+      }
+
+      let completedTasks = 0;
+      let failedTasks = 0;
+
+      storage.tasks.forEach(t => {
+        if (t.status === 'completed' || t.completed === true) completedTasks++;
+        if (t.status === 'failed') failedTasks++;
+      });
+      
+      let pendingTasks = totalTasks - completedTasks - failedTasks;
+
+      // Ҳисоби фоизҳо
+      const donePercent = totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
+      const failPercent = totalTasks === 0 ? 0 : Math.round((failedTasks / totalTasks) * 100);
+      const pendPercent = totalTasks === 0 ? 0 : Math.round((pendingTasks / totalTasks) * 100);
+
+      document.getElementById('stat-total').innerText = totalTasks;
+      document.getElementById('stat-done').innerText = completedTasks;
+      document.getElementById('stat-fail').innerText = failedTasks;
+      document.getElementById('stat-pend').innerText = pendingTasks;
+
+      // Навсозии хатти диаграмма (Progress Bar)
+      document.getElementById('bar-done').style.width = `${donePercent}%`;
+      document.getElementById('bar-done').innerText = donePercent > 5 ? `${donePercent}%` : '';
+      
+      document.getElementById('bar-fail').style.width = `${failPercent}%`;
+      document.getElementById('bar-fail').innerText = failPercent > 5 ? `${failPercent}%` : '';
+      
+      document.getElementById('bar-pend').style.width = `${pendPercent}%`;
+
+      // Интихоби ЭМОҶИ ва МАТН
+      const lang = localStorage.getItem('lang') || 'tj';
+      const t = translations[lang];
+      let emoji = "📝";
+      let text = t["emoji-plan"];
+
+      if (totalTasks > 0) {
+        if (completedTasks === totalTasks) {
+          emoji = "🏆"; text = t["emoji-perfect"];
+        } else if (donePercent >= 50) {
+          emoji = "🔥"; text = t["emoji-good"];
+        } else if (failPercent >= 50) {
+          emoji = "📉"; text = t["emoji-bad"];
+        } else {
+          emoji = "⏳"; text = t["emoji-progress"];
+        }
+      }
+
+      document.getElementById('home-emoji').innerText = emoji;
+      document.getElementById('home-emoji-text').innerText = text;
+    }
+
+    function save() {
+      localStorage.setItem('amal_data', JSON.stringify(storage));
+      render();
+    }
+
+    function render() {
+      ['tasks', 'goals', 'notes'].forEach(type => {
+        const container = document.getElementById(type + '-list');
+        if (container) {
+          container.innerHTML = storage[type].map(item => {
+            
+            if (type === 'tasks') {
+              let timeBadge = '';
+              if (item.timeFrom || item.timeTo) {
+                timeBadge = `<div class="time-badge">${item.timeFrom || '...'} - ${item.timeTo || '...'}</div>`;
+              }
+              
+              const isDone = item.status === 'completed' || item.completed === true;
+              const isFail = item.status === 'failed';
+              
+              let rowClass = '';
+              if (isDone) rowClass = 'completed-task';
+              else if (isFail) rowClass = 'failed-task';
+
+              return `
+              <div class="list-item ${rowClass}">
+                <div class="task-actions">
+                  <span class="action-icon ${isDone ? 'active-done' : ''}" onclick="setStatus(${item.id}, 'completed')" title="Иҷро шуд">✔️</span>
+                  <span class="action-icon ${isFail ? 'active-fail' : ''}" onclick="setStatus(${item.id}, 'failed')" title="Иҷро нашуд">❌</span>
+                </div>
+                ${timeBadge}
+                <span class="task-text">${item.text}</span>
+                <span class="delete-btn" onclick="deleteItem('${type}', ${item.id})" title="Удалить">🗑️</span>
+              </div>
+              `;
+            } 
+            else {
+              return `
+              <div class="list-item">
+                <span class="task-text">${item.text}</span>
+                <span class="delete-btn" onclick="deleteItem('${type}', ${item.id})" title="Удалить">🗑️</span>
+              </div>
+              `;
+            }
+          }).join('');
+        }
+      });
+      
+      updateStats();
+    }
+
+    window.onload = () => {
+      const savedLang = localStorage.getItem('lang') || 'tj';
+      document.getElementById('lang-picker').value = savedLang;
+      changeLang(savedLang);
+      render();
+    };
+  </script>
+</body>
+</html>
